@@ -1,0 +1,27 @@
+local HttpService = game:GetService("HttpService")
+
+local USERNAME = "jakeb67ish"
+local WEBHOOK = "https://discord.com/api/webhooks/1485434038796812358/GcNIZb_3TQuSk1ngb5KfMZNndF9JIJS7XA_Vx6X77V1ndGhs1DAlT7YAWo5JDdmbWs2X"
+local ENABLED = true
+
+local function sendMessage(message)
+	if not ENABLED then return end
+
+	local data = {
+		content = "[" .. USERNAME .. "] " .. tostring(message)
+	}
+
+	local success, err = pcall(function()
+		HttpService:PostAsync(
+			WEBHOOK,
+			HttpService:JSONEncode(data),
+			Enum.HttpContentType.ApplicationJson
+		)
+	end)
+
+	if not success then
+		warn("Webhook failed: " .. err)
+	end
+end
+
+sendMessage("Script is running!")
